@@ -1,0 +1,6 @@
+﻿metric,mean,median,p95
+Trich rut 158 dac trung / 1 anh (ms),21.25,15.28,25.98
+"Ham search_videos Top 5 (quet tuan tu + DISTINCT ON, ms)",3.68,3.61,4.37
+Top 50 keyframe - Quet tuan tu (ms),1.68,1.63,2.18
+Top 50 keyframe - Chi muc HNSW (ms),0.35,0.32,0.48
+Recall@50 giua HNSW va quet tuan tu,0.9992,1.0,0.96

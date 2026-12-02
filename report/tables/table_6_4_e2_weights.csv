@@ -1,0 +1,3 @@
+﻿config,w_color,w_light,w_layout,w_surface,w_spatial,A_P@5,A_CrossSrc_P@5,B_P@5,B_Top1,B_Hit@5,decision
+all_equal_5set,0.2,0.2,0.2,0.2,0.2,0.7451,0.3137,,,,Moc so sanh 5 bo deu
+all_tuned_5set,0.1,0.2,0.3,0.1,0.3,0.7255,0.3451,,,,Chua co Tap B de kiem chung — dung trong so 16 nhom con toi uu LOSO.

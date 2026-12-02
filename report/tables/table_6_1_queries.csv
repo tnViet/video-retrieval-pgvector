@@ -1,0 +1,18 @@
+﻿class_name,name_vi,group_name,csdl_videos,set_A_queries,set_B_queries
+Antarctica,Nam Cực,Băng tuyết và mùa đông,101,3,0
+Aurora,Cực quang,Bầu trời đêm,95,3,0
+Autumn,Mùa thu,Thảm thực vật dày đặc,70,3,0
+Beach,Bãi biển,(Doc lap),94,3,0
+Cities,Thành phố,Cảnh quan nhân tạo,67,3,0
+Desert,Sa mạc,(Doc lap),75,3,0
+Field,Cánh đồng,Địa hình thảm thực vật,91,3,0
+Hill,Đồi,Địa hình thảm thực vật,69,3,0
+Mountain,Núi,(Doc lap),106,3,0
+Rain Forest,Rừng mưa nhiệt đới,Thảm thực vật dày đặc,67,3,0
+Rice Terraces,Ruộng bậc thang,Địa hình thảm thực vật,101,3,0
+River,Sông,(Doc lap),87,3,0
+Road,Con đường,Cảnh quan nhân tạo,62,3,0
+Star Night,Đêm sao,Bầu trời đêm,78,3,0
+Sunrise,Bình minh,Nguồn sáng mạnh trên nền tối,89,3,0
+Volcano,Núi lửa,Nguồn sáng mạnh trên nền tối,75,3,0
+Winter Forest,Rừng mùa đông,Băng tuyết và mùa đông,72,3,0

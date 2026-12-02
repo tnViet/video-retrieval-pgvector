@@ -1,0 +1,28 @@
+# Python virtual environments & bytecode
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Large video dataset & extracted frames (download Data/ separately, run extract_keyframes_jpg.py)
+Data/
+data/
+frames/
+review/
+_loai/
+*.mp4
+*.mkv
+*.avi
+
+# Machine-specific PostgreSQL dump (regenerated locally by run_db_pipeline.ps1)
+csdl_dpt_dump.sql
+
+# OS, editor & temporary files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+*.tmp

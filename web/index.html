@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tìm kiếm Video Phong cảnh Nhóm 11</title>
+  <link rel="stylesheet" href="/static/styles.css?v=9" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <div class="brand-badge">N11</div>
+      <div>
+        <h1>Tìm kiếm Video Phong cảnh</h1>
+        <p id="db-meta-line" class="meta-sub"></p>
+      </div>
+    </div>
+
+    <nav class="main-nav" role="tablist">
+      <button class="nav-btn active" data-view="search" type="button">Tìm kiếm</button>
+      <button class="nav-btn" data-view="catalog" type="button">Kho video</button>
+    </nav>
+
+    <div class="topbar-controls" id="search-topbar-controls">
+      <div class="view-mode-toggle" role="tablist">
+        <button class="vmode-btn active" data-vmode="normal" type="button">Xem bình thường</button>
+        <button class="vmode-btn" data-vmode="steps" type="button">Xem các bước</button>
+      </div>
+
+      <select id="mode-select">
+        <option value="all" selected>Gộp tối ưu</option>
+        <option value="color">Màu sắc</option>
+        <option value="light">Ánh sáng</option>
+        <option value="layout">Bố cục</option>
+        <option value="surface">Bề mặt</option>
+        <option value="spatial">Màu 3 dải</option>
+        <option value="custom">Tùy chỉnh</option>
+      </select>
+
+      <div class="timing-pills">
+        <span class="pill">Trích rút: <strong id="t-extract">0</strong> ms</span>
+        <span class="pill">SQL: <strong id="t-query">0</strong> ms</span>
+      </div>
+    </div>
+  </header>
+
+  <section id="weights-bar" class="weights-bar hidden">
+    <div class="weights-inner">
+      <div class="weight-item">
+        <label>Màu sắc <strong id="lbl-w-color">0.22</strong></label>
+        <input type="range" id="w-color" min="0" max="1" step="0.05" value="0.22" />
+      </div>
+      <div class="weight-item">
+        <label>Ánh sáng <strong id="lbl-w-light">0.10</strong></label>
+        <input type="range" id="w-light" min="0" max="1" step="0.05" value="0.10" />
+      </div>
+      <div class="weight-item">
+        <label>Bố cục <strong id="lbl-w-layout">0.21</strong></label>
+        <input type="range" id="w-layout" min="0" max="1" step="0.05" value="0.21" />
+      </div>
+      <div class="weight-item">
+        <label>Bề mặt <strong id="lbl-w-surface">0.26</strong></label>
+        <input type="range" id="w-surface" min="0" max="1" step="0.05" value="0.26" />
+      </div>
+      <div class="weight-item">
+        <label>Màu 3 dải <strong id="lbl-w-spatial">0.21</strong></label>
+        <input type="range" id="w-spatial" min="0" max="1" step="0.05" value="0.21" />
+      </div>
+      <button id="btn-reset-weights" class="btn-secondary" type="button">Mặc định</button>
+    </div>
+  </section>
+
+  <main id="view-search" class="search-layout">
+    <div class="main-col">
+      <section class="panel panel-import">
+        <div class="panel-header">
+          <h2 id="input-panel-title">Ảnh đầu vào</h2>
+          <div class="import-actions">
+            <button id="btn-upload" class="btn-primary" type="button">Tải ảnh lên</button>
+            <input type="file" id="file-input" accept="image/*" hidden />
+          </div>
+        </div>
+
+        <div id="dropzone" class="dropzone">
+          <div id="dropzone-empty" class="dropzone-empty">
+            <div class="drop-icon">📷</div>
+            <p><strong>Tải ảnh lên</strong></p>
+          </div>
+
+          <div id="input-normal-view" class="hidden">
+            <figure class="input-hero">
+              <img id="img-orig" alt="Ảnh đầu vào" />
+              <figcaption id="cap-orig"></figcaption>
+            </figure>
+            <div id="input-metrics-bar" class="metrics-strip"></div>
+          </div>
+
+          <div id="input-steps-view" class="hidden"></div>
+        </div>
+      </section>
+
+      <div id="domain-alert-banner" class="domain-alert hidden" role="alert"></div>
+
+      <section id="panel-matched-stage" class="panel hidden">
+        <div class="panel-header">
+          <h2 id="stage-title">Frame tương đồng</h2>
+          <span id="stage-badge" class="detail-badge"></span>
+        </div>
+        <div id="stage-normal-body" class="stage-body"></div>
+        <div id="stage-steps-body" class="stage-steps-body hidden"></div>
+      </section>
+
+      <section id="panel-detail" class="panel hidden">
+        <div class="panel-header">
+          <h2>Thông tin chi tiết</h2>
+          <div class="detail-tabs" role="tablist">
+            <button class="dtab-btn active" data-dtab="overview" type="button">Tổng quan</button>
+            <button class="dtab-btn" data-dtab="report" type="button">Biểu đồ báo cáo</button>
+          </div>
+        </div>
+        <div id="detail-content" class="detail-content"></div>
+      </section>
+    </div>
+
+    <aside class="right-rail" id="right-rail">
+      <section class="panel panel-top5-compact">
+        <div class="panel-header">
+          <h2>Top 5 tương đồng</h2>
+        </div>
+        <div id="top5-compact-list" class="top5-compact-list">
+          <div class="empty-state-sm">Chưa có dữ liệu</div>
+        </div>
+      </section>
+
+      <section id="panel-video-pop" class="panel panel-video-pop hidden">
+        <div class="panel-header">
+          <h2 id="pop-title">Thông tin video</h2>
+          <button id="btn-close-pop" class="btn-icon" type="button">✕</button>
+        </div>
+        <div id="video-pop-body" class="video-pop-body"></div>
+      </section>
+    </aside>
+  </main>
+
+  <main id="view-catalog" class="catalog-wrap hidden">
+    <section class="panel catalog-filter-panel">
+      <div class="panel-header">
+        <h2>Kho video</h2>
+        <span id="catalog-count-badge" class="detail-badge">0 video</span>
+      </div>
+
+      <div class="catalog-controls">
+        <input type="text" id="cat-search" class="text-input" placeholder="Tìm kiếm..." />
+        <select id="cat-group-select">
+          <option value="ALL">Tất cả nhóm</option>
+        </select>
+        <select id="cat-sort-select">
+          <option value="id">ID</option>
+          <option value="kf_desc">Số keyframe</option>
+          <option value="name">Tên lớp</option>
+        </select>
+      </div>
+
+      <div id="class-chips" class="class-chips"></div>
+    </section>
+
+    <section class="panel catalog-grid-panel">
+      <div id="catalog-grid" class="catalog-grid"></div>
+      <div class="pagination-bar" id="catalog-pagination"></div>
+    </section>
+  </main>
+
+  <div id="video-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-card">
+      <div class="panel-header">
+        <h2 id="modal-title"></h2>
+        <button id="modal-close" class="btn-secondary" type="button">✕</button>
+      </div>
+      <div id="modal-body" class="detail-content"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/static/app.js?v=9"></script>
+</body>
+</html>

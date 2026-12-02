@@ -1,0 +1,8 @@
+﻿experiment,variant,A_P@5,A_CrossSrc_P@5,A_CrossSrc_Top1,B_P@5,B_Top1,B_Hit@5
+E3,E3: Day du (phan vi + thang s),0.7333,0.302,0.3137,,,
+E3,E3: Bo chuan hoa phan vi,0.7137,0.3059,0.3725,,,
+E3,E3: Bo chia thang s_b,0.749,0.298,0.3333,,,
+E3,E3: Can bang noi bo hist/scalar,0.7333,0.3216,0.3333,,,
+E4,E4: Do do L1 (16 nhom con),0.7333,0.3098,0.2941,,,
+E4,E4: Do do L2 tren f_all,0.6667,0.3137,0.3137,,,
+E4,E4: Do do Cosine tren f_all,0.6706,0.3098,0.2745,,,
